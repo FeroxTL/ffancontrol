@@ -2,8 +2,13 @@
 Description=Run ffancontrol.py periodically
 
 [Timer]
-OnUnitActiveSec=10s
+# The fan level cannot be read back from the EC, so the script is a no-op when
+# nothing has to change; polling every 10 s is cheap.
 OnBootSec=10s
+OnUnitActiveSec=10s
+# Without this systemd may coalesce the timer up to a minute (default 1min).
+AccuracySec=2s
 
 [Install]
 WantedBy=timers.target
+
